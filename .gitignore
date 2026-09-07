@@ -30,3 +30,13 @@ Thumbs.db
 # 索引文件（运行时生成）
 /sitemap.xml
 /spiderpool/sitemap_index.xml
+
+# 运行时数据
+/data/
+/spiderpool/data/
+
+# USDT（已废弃）
+/api/usdt_confirm.php
+
+# 蜘蛛池旧后台（已整合到主站）
+/spiderpool/admin/
