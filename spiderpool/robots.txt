@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /cache/
+Disallow: /config.php
+Disallow: /keywords/
+Disallow: /data/
+Disallow: /admin/
+
+Sitemap: /sitemap_index.xml

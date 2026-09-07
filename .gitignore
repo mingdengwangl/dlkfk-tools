@@ -1,0 +1,32 @@
+# 缓存和日志
+/cache/
+/spiderpool/cache/
+/logs/
+*.log
+
+# 上传文件
+/uploads/
+
+# 敏感配置
+.user.ini
+.htaccess
+*.bak
+*.backup
+
+# 数据库配置（如果有）
+config/database.php
+*.env
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 蜘蛛池数据（运行时生成）
+/spiderpool/data/push_log.json
+/spiderpool/data/settings.json
+
+# 索引文件（运行时生成）
+/sitemap.xml
+/spiderpool/sitemap_index.xml

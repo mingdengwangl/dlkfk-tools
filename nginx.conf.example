@@ -1,0 +1,49 @@
+server {
+    listen 80;
+    server_name your-domain.com www.your-domain.com;
+    root /var/www/vkard;
+    index index.php;
+    charset utf-8;
+
+    # SEO友好URL重写
+    location /product/ {
+        rewrite ^/product/([a-zA-Z0-9_-]+)\.html$ /product.php?slug=$1 last;
+    }
+    location /article/ {
+        rewrite ^/article/([a-zA-Z0-9_-]+)\.html$ /article.php?slug=$1 last;
+    }
+
+    # 禁止访问敏感目录
+    location ~* ^/(includes|install|logs)/ {
+        deny all;
+        return 403;
+    }
+
+    # 禁止访问隐藏文件和敏感文件
+    location ~ /\.(env|config|ini|log|htaccess) {
+        deny all;
+    }
+
+    # PHP处理
+    location ~ \.php$ {
+        fastcgi_pass 127.0.0.1:9000;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    # 静态资源缓存
+    location ~* \.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ {
+        expires 30d;
+        access_log off;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Gzip
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml text/javascript;
+    gzip_min_length 1024;
+
+    access_log /var/log/nginx/vkard_access.log;
+    error_log /var/log/nginx/vkard_error.log;
+}

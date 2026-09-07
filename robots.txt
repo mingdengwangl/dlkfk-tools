@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /order.php
+Sitemap: https://www.adlkwl.com/sitemap.xml
